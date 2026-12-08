@@ -1,1 +1,45 @@
+name: Grupo 1
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  actividad-grupo1:
+    runs-on: ubuntu-latest
+
+    env:
+      GRUPO: "Grupo 1"
+      CURSO: "Herramientas de Desarrollo"
+      MOSTRAR_DESPEDIDA: "true"
+
+    steps:
+      - name: Prueba de mensajes
+        run: |
+          echo "¡Hola, Grupo 1!"
+          echo "Bienvenidos al workflow del curso."
+
+      - name: Variables creada en el workflow
+        run: |
+          echo "Variable GRUPO: $GRUPO"
+          echo "Variable CURSO: $CURSO"
+          echo "Variable MOSTRAR_DESPEDIDA: $MOSTRAR_DESPEDIDA"
+
+      - name: Variables del entorno del Github Actions
+        run: |
+          echo "Repositorio: $GITHUB_REPOSITORY"
+          echo "Usuario: $GITHUB_ACTOR"
+          echo "Rama: $GITHUB_REF_NAME"
+
+      - name: Con Despedida
+        if: env.MOSTRAR_DESPEDIDA == 'true'
+        run: |
+          echo "¡Hasta pronto, Grupo 1!"
+          echo "Gracias por participar."
+
+      - name: Sin despedida
+        if: env.MOSTRAR_DESPEDIDA == 'false'
+        run: |
+          echo "Este mensaje no debe aparecer."
 
